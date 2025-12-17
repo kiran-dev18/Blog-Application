@@ -1,0 +1,37 @@
+﻿<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Blogs</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarColor02">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-action="Index" asp-controller="Post">
+                        Home
+                        <span class="visually-hidden">(current)</span>
+                    </a>
+                </li>
+               
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Category</a>
+                </li>
+               
+            </ul>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="ms-auto me-5">
+                    <a asp-action="Logout" asp-controller="Auth" class="btn btn-outline-dark">Logout</a>
+                </div>
+            }
+            else
+            {
+                <div class="d-flex ms-auto gap-2 me-5">
+                    <a asp-action="Login" asp-controller="Auth" class="btn btn-outline-primary">Login</a>
+                    <a asp-action="Register" asp-controller="Auth" class="btn btn-outline-info">Register</a>
+                </div>
+            }
+            
+        </div>
+    </div>
+</nav>
